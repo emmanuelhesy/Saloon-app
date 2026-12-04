@@ -1,0 +1,15 @@
+@import "tailwindcss";
+@theme {
+  --color-plum: #3b0f2e;
+  --color-rose: #c94f78;
+  --color-blush: #fdeef1;
+  --color-petal: #f6cfd9;
+  --color-ink: #24101c;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+}
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { @apply bg-blush text-ink font-sans antialiased; }
+/* braid-like band used as the one decorative moment */
+.braid { background: repeating-linear-gradient(135deg, var(--color-plum) 0 10px, var(--color-rose) 10px 20px, var(--color-petal) 20px 30px); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
