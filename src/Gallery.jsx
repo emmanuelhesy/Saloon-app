@@ -1,16 +1,12 @@
 const PHOTOS = [
-  { src: '', alt: 'Knotless braids', tag: 'Knotless' },
-  { src: '', alt: 'Boho braids', tag: 'Boho' },
-  { src: '', alt: 'Stitch cornrows', tag: 'Cornrows' },
-  { src: '', alt: 'Marley twists', tag: 'Twists' },
-  { src: '', alt: 'Freshly twisted locs', tag: 'Locs' },
-  { src: '', alt: 'Passion twists', tag: 'Passion twists' },
-  { src: '', alt: 'Feed-in braids', tag: 'Feed-ins' },
-  { src: '', alt: 'Braided ponytail', tag: 'Ponytail' },
-  { src: '', alt: 'Goddess braids', tag: 'Goddess' },
-  { src: '', alt: 'Kids’ braids', tag: 'Kids' },
-  { src: '', alt: 'Wash and style', tag: 'Wash & style' },
-  { src: '', alt: 'Bridal braids', tag: 'Special day' },
+  { src: '/Public/knotless.jpg', alt: 'Knotless braids', tag: 'Knotless' },
+  { src: '/Public/fulani.jpg', alt: 'Boho braids', tag: 'Fulani' },
+  { src: '/Public/natural-hair.jpg', alt: ' Cornrows', tag: 'Cornrows' },
+  { src: '/Public/6.jpeg', alt: 'Twists', tag: 'Twists' },
+  { src: '/Public/feed-in braids.jpg', alt: 'Feed-in braids', tag: 'Feed-in ' },
+  { src: '/Public/2.jpeg', alt: 'Client' },
+  { src: '/Public/1.jpeg', alt: 'Wash and style', tag: 'Wash & style' },
+  { src: '/Public/5.jpeg', alt: 'Bridal braids', tag: 'Special day' },
 ];
 const tints = ['from-plum to-rose', 'from-rose to-petal', 'from-petal to-rose', 'from-plum to-plum/60'];
 

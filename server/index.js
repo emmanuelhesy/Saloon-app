@@ -6,7 +6,7 @@ import { Service, Appointment } from './models.js';
 
 const STYLISTS = ['Amara', 'Jordan', 'Keisha'];
 const SEED = [
-  { slug: 'knotless', name: 'Knotless Braids', price: 220, duration: '4–6 hrs', description: 'Lightweight, scalp-friendly braids with a natural root.' },
+  { slug: 'knotless', name: 'Knotless Braids', duration: '4–6 hrs', description: 'Lightweight, scalp-friendly braids with a natural root.' },
   { slug: 'boho', name: 'Boho Braids', price: 260, duration: '5–7 hrs', description: 'Soft curls woven through braids with premium human hair.' },
   { slug: 'cornrows', name: 'Cornrows & Stitch Braids', price: 90, duration: '1–3 hrs', description: 'Clean, sculpted patterns from simple to statement.' },
   { slug: 'twists', name: 'Twists', price: 150, duration: '3–5 hrs', description: 'Passion, Senegalese or marley twists in your size and length.' },
@@ -31,33 +31,35 @@ app.use(cors(), express.json({ limit: '10kb' }));
 app.get('/api/services', wrap(async (_req, res) => res.json(await Service.find().sort('price'))));
 
 app.get('/api/availability', wrap(async (req, res) => {
-  const { date, stylist } = req.query;
+  const { date,} = req.query;
   if (!validDate(date)) return res.status(400).json({ error: 'Choose a valid future date.' });
   const booked = await Appointment.find({ date, status: 'confirmed' });
   const slots = startsFor(date).map((hour) => {
     const free = STYLISTS.filter((s) => !booked.some((b) => b.hour === hour && b.stylist === s));
-    const ok = STYLISTS.includes(stylist) ? free.includes(stylist) : free.length > 0;
-    return { hour, available: ok };
+
+    return { hour, available: free.length >0 };
   });
   res.json({ date, slots });
 }));
 
 app.post('/api/appointments', wrap(async (req, res) => {
-  const { serviceSlug, stylist, date, hour, name, phone, email, notes } = req.body;
-  const svc = await Service.findOne({ slug: serviceSlug });
-  if (!svc) return res.status(400).json({ error: 'Choose a service.' });
+  const { service, preferredStylist, date, hour, name, phone, email, notes } = req.body;
+  const serviceName = String(service || '').trim().slice(0, 100);
+
+ if (serviceName.length < 2) return res.status(400).json({ error: 'Tell us which service you want.' });
   if (!validDate(date) || !startsFor(date).includes(Number(hour))) return res.status(400).json({ error: 'That time is not bookable.' });
   if (!name || name.trim().length < 2) return res.status(400).json({ error: 'Enter your name.' });
   if (digits(phone).length < 7 && !/.+@.+\..+/.test(email || '')) return res.status(400).json({ error: 'Enter a phone number or a valid email.' });
 
   const taken = (await Appointment.find({ date, hour, status: 'confirmed' })).map((b) => b.stylist);
-  const pick = STYLISTS.includes(stylist) ? (taken.includes(stylist) ? null : stylist) : STYLISTS.find((s) => !taken.includes(s));
+  const pick = STYLISTS.find((s) => !taken.includes(s));
   if (!pick) return res.status(409).json({ error: 'That time was just taken. Pick another.' });
 
   try {
+//appt = appointment
     const appt = await Appointment.create({
       code: 'CC-' + Math.random().toString(36).slice(2, 7).toUpperCase(),
-      serviceSlug, serviceName: svc.name, stylist: pick, date, hour: Number(hour),
+      serviceName,  stylist: pick, preferredStylist:(preferredStylist || ''). trim().slice(0, 60), date, hour: Number(hour),
       name: name.trim().slice(0, 80), phone, email, notes: (notes || '').slice(0, 500),
     });
     res.status(201).json(appt);
@@ -87,19 +89,20 @@ app.get('/api/admin/appointments', wrap(async (req, res) => {
   res.json(await Appointment.find(q).sort('date hour'));
 }));
 
+//svcs = services
 app.post('/api/chat', wrap(async (req, res) => {
   const t = String(req.body.message || '').toLowerCase().slice(0, 300);
   const svcs = await Service.find().sort('price');
   const s = svcs.find((x) => t.includes(x.name.toLowerCase().split(/[ ,]/)[0]));
   let reply, action = null;
   if (/book|appoint|schedule|reserve|slot/.test(t)) { action = { type: 'book', service: s?.slug }; reply = `Let’s get you booked${s ? ' for ' + s.name : ''}. I’ve opened the booking form.`; }
-  else if (s) reply = `${s.name}: from $${s.price}, about ${s.duration}. ${s.description}`;
-  else if (/price|cost|service|menu|how much/.test(t)) reply = 'Our services:\n' + svcs.map((x) => `• ${x.name}: from $${x.price} (${x.duration})`).join('\n');
-  else if (/hour|open|close/.test(t)) reply = 'Tue–Sat 9am–7pm, Sun 11am–5pm. Closed Mondays.';
-  else if (/where|locat|address|park/.test(t)) reply = '123 Your Street, Brooklyn, NY 11200.';
-  else if (/deposit|polic|cancel|late|resched/.test(t)) reply = 'A $50 deposit may hold your spot. Please give 48 hours’ notice to cancel or reschedule.';
+  else if (s) reply = `${s.name}: about ${s.duration}. ${s.description} Ask us for a quote`;
+  else if (/price|cost|service|menu|how much/.test(t)) reply = 'Our services:\n' + svcs.map((x) => `• ${x.name}: (${x.duration})`).join('\n') + '\n\nPricing depends on size, length and hair type. Call us for a quote.';
+  else if (/hour|open|close/.test(t)) reply = 'Mon–Sat 9am–7pm, Sun 11am–5pm.';
+  else if (/where|locat|address|park/.test(t)) reply = 'Shop 328A Railway Parade, Carlton NSW.'; //change location before submission
+  else if (/deposit|polic|cancel|late|resched/.test(t)) reply = 'A $50 deposit may hold your spot. Please give 24 hours’ notice to cancel or reschedule.';
   else if (/hi|hello|hey/.test(t)) reply = 'Hi! Ask me about services, prices, hours or booking.';
-  else reply = 'I can help with services, prices, hours, location, policies or booking. You can also call (555) 010-0199.';
+  else reply = 'I can help with services, prices, hours, location, policies or booking. You can also call (555) 010-0199.';//change phone number before submission
   res.json({ reply, action });
 }));
 

@@ -8,7 +8,7 @@ export const Service = model('Service', new Schema({
 
 const apptSchema = new Schema({
   code: { type: String, unique: true },
-  serviceSlug: String, serviceName: String, stylist: String,
+  serviceSlug: String, serviceName: String, stylist: String, preferredStylist: String,
   date: String, hour: Number,               // date "YYYY-MM-DD", hour 0-23
   name: String, phone: String, email: String, notes: String,
   status: { type: String, enum: ['confirmed', 'cancelled'], default: 'confirmed' },

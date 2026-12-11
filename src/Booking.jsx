@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { api } from './api.js';
 
-const STYLISTS = ['First available', 'Amara', 'Jordan', 'Keisha'];
+//const STYLISTS = ['First available', 'Amara', 'Jordan', 'Keisha']; add when names of stylists are provided
 const t12 = (h) => `${h % 12 || 12}:00 ${h < 12 ? 'AM' : 'PM'}`;
 const longDate = (d) => new Date(d + 'T12:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
 const todayStr = () => new Date().toLocaleDateString('en-CA');
@@ -9,8 +9,8 @@ const input = 'w-full rounded-lg border border-plum/20 bg-white px-3 py-2.5 focu
 const label = 'mb-1 mt-4 block text-sm font-medium text-plum';
 const blank = { name: '', phone: '', email: '', notes: '' };
 
-export default function Booking({ services, slug, setSlug }) {
-  const [stylist, setStylist] = useState(STYLISTS[0]);
+export default function Booking({ service, setService }) {
+  const [stylist, setStylist] = useState(''); 
   const [date, setDate] = useState('');
   const [slots, setSlots] = useState(null);
   const [hour, setHour] = useState(null);
@@ -24,23 +24,22 @@ export default function Booking({ services, slug, setSlug }) {
   useEffect(() => {
     if (!date) return;
     let stale = false;
-    api.slots(date, stylist)
+    api.slots(date)
       .then((d) => { if (!stale) setSlots(d.slots); })
       .catch((e) => { if (!stale) setErr(e.message); });
     return () => { stale = true; };
-  }, [date, stylist, tick]);
+  }, [date, tick]);
 
   const changeDate = (v) => { setDate(v); setHour(null); setErr(''); setSlots(null); };
-  const changeStylist = (v) => { setStylist(v); setHour(null); setErr(''); };
 
-  const svc = services.find((s) => s.slug === slug);
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
 
   async function submit(e) {
     e.preventDefault(); setErr('');
+     if (service.trim().length < 2) return setErr('Tell us which service you want.');
     if (hour == null) return setErr('Choose a time.');
     setBusy(true);
-    try { setDone(await api.book({ ...f, serviceSlug: slug, stylist, date, hour })); }
+    try { setDone(await api.book({ ...f, service: service.trim(), preferredStylist: stylist.trim(), date, hour })); }
     catch (x) { setErr(x.message); setHour(null); setTick((t) => t + 1); }
     finally { setBusy(false); }
   }
@@ -48,7 +47,7 @@ export default function Booking({ services, slug, setSlug }) {
   if (done) return (
     <div className="mt-8 max-w-xl rounded-2xl bg-white p-8 ring-1 ring-plum/10" role="status">
       <h3 className="font-display text-3xl font-bold text-plum">You’re booked, {done.name.split(' ')[0]}.</h3>
-      <p className="mt-3">{done.serviceName} with {done.stylist}<br />{longDate(done.date)} at {t12(done.hour)}</p>
+      <p className="mt-3">{done.serviceName} with {done.preferredStylist && 'with ${done.preferredStylist}'}<br />{longDate(done.date)} at {t12(done.hour)}</p>
       <p className="mt-3 text-sm text-ink/70">Confirmation code <b>{done.code}</b>. Keep it to look up or cancel your booking.</p>
       <button onClick={() => { setDone(null); setF(blank); changeDate(''); }}
         className="mt-6 rounded-full border-2 border-plum px-5 py-2 font-medium text-plum hover:bg-plum hover:text-white">Book another</button>
@@ -59,13 +58,10 @@ export default function Booking({ services, slug, setSlug }) {
     <form onSubmit={submit} className="mt-8 grid gap-x-8 rounded-2xl bg-white p-6 ring-1 ring-plum/10 sm:grid-cols-2 sm:p-8">
       <div>
         <label className={label + ' !mt-0'} htmlFor="svc">Service</label>
-        <select id="svc" className={input} value={slug} onChange={(e) => setSlug(e.target.value)}>
-          {services.map((s) => <option key={s.slug} value={s.slug}>{s.name} — from ${s.price}</option>)}
-        </select>
-        <label className={label} htmlFor="sty">Stylist</label>
-        <select id="sty" className={input} value={stylist} onChange={(e) => changeStylist(e.target.value)}>
-          {STYLISTS.map((s) => <option key={s}>{s}</option>)}
-        </select>
+        <input id="svc" className={input} value={service} onChange={(e) => setService(e.target.value)} maxLength={100} placeholder="e.g. Knotless braids" required />
+        <label className={label} htmlFor="sty">Preferred Stylist<span className="font-normal text-ink/50">(optional)</span></label>
+        <input id="sty" className={input} value={stylist} onChange={(e) => setStylist(e.target.value)} maxLength={60} placeholder="Type a name, or leave blank" />
+
         <label className={label} htmlFor="dt">Date</label>
         <input id="dt" type="date" className={input} min={todayStr()} value={date} onChange={(e) => changeDate(e.target.value)} required />
         <p className={label}>Time</p>
@@ -92,7 +88,7 @@ export default function Booking({ services, slug, setSlug }) {
       </div>
       <div className="sm:col-span-2">
         <p role="alert" className="mt-4 min-h-6 text-sm text-rose">{err}</p>
-        <button disabled={busy || !svc} className="w-full rounded-full bg-plum py-3 font-medium text-white hover:bg-rose disabled:opacity-50 sm:w-auto sm:px-10">
+        <button disabled={busy} className="w-full rounded-full bg-plum py-3 font-medium text-white hover:bg-rose disabled:opacity-50 sm:w-auto sm:px-10">
           {busy ? 'Booking…' : 'Confirm booking'}
         </button>
       </div>

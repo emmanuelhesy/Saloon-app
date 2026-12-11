@@ -8,7 +8,7 @@ async function call(url, opts) {
 }
 export const api = {
   services: () => call('/services'),
-  slots: (date, stylist) => call(`/availability?date=${date}&stylist=${encodeURIComponent(stylist)}`),
+  slots: (date,) => call(`/availability?date=${date}`),
   book: (body) => call('/appointments', { method: 'POST', body }),
   chat: (message) => call('/chat', { method: 'POST', body: { message } }),
 };
