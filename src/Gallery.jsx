@@ -1,12 +1,12 @@
 const PHOTOS = [
   { src: '/knotless.jpg', alt: 'Knotless braids', tag: 'Knotless' },
-  { src: '/Public/fulani.jpg', alt: 'Boho braids', tag: 'Fulani' },
-  { src: '/Public/natural-hair.jpg', alt: ' Cornrows', tag: 'Cornrows' },
-  { src: '/Public/6.jpeg', alt: 'Twists', tag: 'Twists' },
-  { src: '/Public/feed-in braids.jpg', alt: 'Feed-in braids', tag: 'Feed-in ' },
-  { src: '/Public/2.jpeg', alt: 'Client' },
-  { src: '/Public/1.jpeg', alt: 'Wash and style', tag: 'Wash & style' },
-  { src: '/Public/5.jpeg', alt: 'Bridal braids', tag: 'Special day' },
+  { src: '/fulani.jpg', alt: 'Boho braids', tag: 'Fulani' },
+  { src: '/natural-hair.jpg', alt: ' Cornrows', tag: 'Cornrows' },
+  { src: '/6.jpeg', alt: 'Twists', tag: 'Twists' },
+  { src: '/feed-in braids.jpg', alt: 'Feed-in braids', tag: 'Feed-in ' },
+  { src: '/2.jpeg', alt: 'Client' },
+  { src: '/1.jpeg', alt: 'Wash and style', tag: 'Wash & style' },
+  { src: '/5.jpeg', alt: 'Bridal braids', tag: 'Special day' },
 ];
 const tints = ['from-plum to-rose', 'from-rose to-petal', 'from-petal to-rose', 'from-plum to-plum/60'];
 

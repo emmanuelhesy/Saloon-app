@@ -35,7 +35,7 @@ export default function App() {
     <>
       <header className="sticky top-0 z-20 border-b border-plum/10 bg-blush/95 backdrop-blur">
         <div className="mx-auto flex h-20 max-w-5xl items-center justify-between px-5">
-          <a href="#top" ><img src='/Public/BTS.png' alt="Bullies Textured Saloon logo"/></a>
+          <a href="#top" ><img src='/BTS.png' alt="Bullies Textured Saloon logo"/></a>
           <nav className="flex items-center gap-7 text-base">
             <a className="hidden hover:text-rose sm:inline" href="#top">Home</a>
             <a className="hidden hover:text-rose sm:inline" href="#services">Services</a>
