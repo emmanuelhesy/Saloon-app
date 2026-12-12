@@ -1,5 +1,5 @@
 const PHOTOS = [
-  { src: '/Public/knotless.jpg', alt: 'Knotless braids', tag: 'Knotless' },
+  { src: '/knotless.jpg', alt: 'Knotless braids', tag: 'Knotless' },
   { src: '/Public/fulani.jpg', alt: 'Boho braids', tag: 'Fulani' },
   { src: '/Public/natural-hair.jpg', alt: ' Cornrows', tag: 'Cornrows' },
   { src: '/Public/6.jpeg', alt: 'Twists', tag: 'Twists' },
