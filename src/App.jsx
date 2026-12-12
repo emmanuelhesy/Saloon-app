@@ -10,9 +10,9 @@ const SALON_IMG = BTS;
 
 function SalonPhoto() {
   return SALON_IMG ? (
-    <img src={SALON_IMG} alt="Inside Crown & Coil" className="aspect-[4/5] w-full rounded-3xl object-cover" />
+    <img src={SALON_IMG} alt="Inside Bulie's Textured Saloon" className="aspect-[4/5] w-full rounded-3xl object-cover" />
   ) : (
-    <div role="img" aria-label="Placeholder for a photo of the salon"
+    <div role="img" aria-label="Inside Bulie's Textured Saloon"
       className="flex aspect-[4/5] w-full flex-col items-center justify-center rounded-3xl bg-gradient-to-br from-plum via-rose to-petal p-6 text-center text-white">
       
     

@@ -5,7 +5,7 @@ const QUICK = ['Services and prices', 'Book an appointment', 'Hours', 'Deposit a
 
 export default function Chat({ onBook }) {
   const [open, setOpen] = useState(false);
-  const [msgs, setMsgs] = useState([{ from: 'bot', text: 'Welcome to Crown & Coil. How can I help today?' }]);
+  const [msgs, setMsgs] = useState([{ from: 'bot', text: 'Welcome to Bulie\'s Textured Saloon. How can I help today?' }]);
   const [text, setText] = useState('');
   const end = useRef();
   useEffect(() => { end.current?.scrollIntoView({ block: 'end' }); }, [msgs, open]);
@@ -25,7 +25,7 @@ export default function Chat({ onBook }) {
       {open && (
         <div role="dialog" aria-label="Chat assistant" className="fixed bottom-24 right-4 z-50 flex h-[28rem] max-h-[70vh] w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-plum/15">
           <div className="flex items-center justify-between bg-plum px-4 py-3 text-white">
-            <b className="font-display text-lg">Crown &amp; Coil assistant</b>
+            <b className="font-display text-lg">Bulie's Textured Saloon assistant</b>
             <button onClick={() => setOpen(false)} aria-label="Close chat">✕</button>
           </div>
           <div className="flex flex-1 flex-col gap-2 overflow-y-auto p-3" aria-live="polite">

@@ -1,5 +1,7 @@
+const BASE = import.meta.env.VITE_API_URL || '/api';
+
 async function call(url, opts) {
-  const res = await fetch('/api' + url, opts && {
+  const res = await fetch(BASE + url, opts && {
     method: opts.method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(opts.body),
   });
   const data = await res.json().catch(() => ({}));
@@ -8,7 +10,7 @@ async function call(url, opts) {
 }
 export const api = {
   services: () => call('/services'),
-  slots: (date,) => call(`/availability?date=${date}`),
+  slots: (date) => call(`/availability?date=${date}`),
   book: (body) => call('/appointments', { method: 'POST', body }),
   chat: (message) => call('/chat', { method: 'POST', body: { message } }),
 };
