@@ -21,12 +21,12 @@ function SalonPhoto() {
 }
 
 export default function App() {
+  const [services, setServices] = useState([]);
   const [service, setService] = useState('');
-  
   const [error, setError] = useState('');
 
   useEffect(() => {
-    api.service().then(setService).catch((e) => setError(e.message));
+    api.services().then(setServices).catch((e) => setError(e.message));
   }, []);
 
   const pick = (s) => { const m = service.find((x) => x.slug === s); if (m) setService(m.name); document.getElementById('book')?.scrollIntoView(); };
@@ -65,7 +65,7 @@ export default function App() {
           <p className="mt-2 text-ink/70">Final pricing depends on size, length and hair type. Ask us for a quote </p>
           {error && <p role="alert" className="mt-4 text-rose">{error} Is the API running?</p>}
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {service.map((s) => (
+            {services.map((s) => (
               <article key={s.slug} className="flex flex-col rounded-2xl bg-white p-6 shadow-sm ring-1 ring-plum/10">
                 <h3 className="font-display text-2xl font-bold text-plum">{s.name}</h3>
                 <p className="mt-2 flex-1 text-sm text-ink/70">{s.description}</p>
