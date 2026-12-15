@@ -7,6 +7,7 @@ const PHOTOS = [
   { src: '/2.jpeg', alt: 'Client' },
   { src: '/1.jpeg', alt: 'Wash and style', tag: 'Wash & style' },
   { src: '/5.jpeg', alt: 'Bridal braids', tag: 'Special day' },
+ 
 ];
 const tints = ['from-plum to-rose', 'from-rose to-petal', 'from-petal to-rose', 'from-plum to-plum/60'];
 

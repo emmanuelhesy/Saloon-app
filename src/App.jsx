@@ -35,7 +35,7 @@ export default function App() {
     <>
       <header className="sticky top-0 z-20 border-b border-plum/10 bg-blush/95 backdrop-blur">
         <div className="mx-auto flex h-20 max-w-5xl items-center justify-between px-5">
-          <a href="#top" ><img src='/BTS.png' alt="Bullies Textured Saloon logo"/></a>
+          <a href="#top" ><img src='/BTS.jpeg' alt="Bullies Textured Saloon logo"/></a>
           <nav className="flex items-center gap-7 text-base">
             <a className="hidden hover:text-rose sm:inline" href="#top">Home</a>
             <a className="hidden hover:text-rose sm:inline" href="#services">Services</a>
@@ -50,7 +50,7 @@ export default function App() {
         <section className="mx-auto grid max-w-5xl items-center gap-8 px-5 pb-16 pt-14 md:grid-cols-2 md:gap-10 lg:pt-20">
           <div>
           <h1 className="font-display text-5xl font-bold leading-[1.05] text-plum lg:text-7xl">Braids that crown you.</h1>
-          <p className="mt-6 max-w-xl text-lg text-ink/75">Precision braiding, protective styles and personal care in a calm Brooklyn studio. Pick a time online or ask our assistant anything.</p>
+          <p className="mt-6 max-w-xl text-lg text-ink/75">Precision braiding, protective styles and personal care, miracle locks highly professional, New york, Sydney, Melbourne experience . Pick a time online or ask our assistant anything.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="#book" className="rounded-full bg-plum px-7 py-3 font-medium text-white hover:bg-rose">Book an appointment</a>
             <a href="#services" className="rounded-full border-2 border-plum px-7 py-3 font-medium text-plum hover:bg-plum hover:text-white">See services</a>
@@ -87,7 +87,7 @@ export default function App() {
         </section>
 
         <section id="visit" className="mx-auto grid max-w-5xl gap-10 px-5 py-20 sm:grid-cols-3">
-          <div><h3 className="font-display text-2xl font-bold text-plum">Hours</h3><p className="mt-2 text-ink/75">Mon–Sat 9am–7pm<br />Sunday 11am–5pm</p></div>
+          <div><h3 className="font-display text-2xl font-bold text-plum">Hours</h3><p className="mt-2 text-ink/75">Mon–Fri 10am–5:30pm <br/>Saturday 10am-4pm <br />Sunday by appointment</p></div>
           <div><h3 className="font-display text-2xl font-bold text-plum">Find us</h3><p className="mt-2 text-ink/75">Shop 328A Railway Parade<br />Carlton NSW</p></div>
           <div><h3 className="font-display text-2xl font-bold text-plum">Contact</h3><p className="mt-2 text-ink/75">0420268600<br />bulie'sTsalon@gmail.com.au</p></div>
         </section>

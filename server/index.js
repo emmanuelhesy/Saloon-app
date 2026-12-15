@@ -12,7 +12,8 @@ const SEED = [
   { slug: 'twists', name: 'Twists', price: 150, duration: '3–5 hrs', description: 'Passion, Senegalese or marley twists in your size and length.' },
   { slug: 'locs', name: 'Loc Maintenance', price: 80, duration: '1–2 hrs', description: 'Retwist, palm roll or style for neat, healthy locs.' },
   { slug: 'wash', name: 'Wash, Treat & Style', price: 70, duration: '1–2 hrs', description: 'Deep cleanse, conditioning treatment and a finished style.' },
-];
+  { slug: 'extensions', name: 'Hair Extensions', duration: '2–4 hrs', description: 'Clip-ins, tape-ins, sew-ins and braid-in extensions for added length and volume.' },
+ ]
 
 // Mon closed · Tue–Sat 9am–7pm · Sun 11am–5pm. Last start leaves 2 hours before closing.
 const startsFor = (ds) => {
@@ -93,20 +94,20 @@ app.get('/api/admin/appointments', wrap(async (req, res) => {
 app.post('/api/chat', wrap(async (req, res) => {
   const t = String(req.body.message || '').toLowerCase().slice(0, 300);
   const svcs = await Service.find().sort('price');
-  const s = svcs.find((x) => t.includes(x.name.toLowerCase().split(/[ ,]/)[0]));
+const s = svcs.find((x) => t.includes(x.name.toLowerCase().split(/[ ,]+/).find((w) => w !== 'hair')));
   let reply, action = null;
   if (/book|appoint|schedule|reserve|slot/.test(t)) { action = { type: 'book', service: s?.slug }; reply = `Let’s get you booked${s ? ' for ' + s.name : ''}. I’ve opened the booking form.`; }
-  else if (s) reply = `${s.name}: about ${s.duration}. ${s.description} Ask us for a quote`;
+  else if (s) reply = `${s.name}: about ${s.duration}. ${s.description} Free consultation`;
   else if (/price|cost|service|menu|how much/.test(t)) reply = 'Our services:\n' + svcs.map((x) => `• ${x.name}: (${x.duration})`).join('\n') + '\n\nPricing depends on size, length and hair type. Call us for a quote.';
-  else if (/hour|open|close/.test(t)) reply = 'Mon–Sat 9am–7pm, Sun 11am–5pm.';
-  else if (/where|locat|address|park/.test(t)) reply = 'Shop 328A Railway Parade, Carlton NSW.'; //change location before submission
+  else if (/hour|open|close/.test(t)) reply = 'Mon–Fri 10am–5:30pm, Sat 10am–4pm, Sun by appointment.';
+  else if (/where|location|address|park/.test(t)) reply = 'Shop 328A Railway Parade, Carlton 222.'; //
   else if (/deposit|polic|cancel|late|resched/.test(t)) reply = 'A $50 deposit may hold your spot. Please give 24 hours’ notice to cancel or reschedule.';
   else if (/hi|hello|hey/.test(t)) reply = 'Hi! Ask me about services, prices, hours or booking.';
-  else reply = 'I can help with services, prices, hours, location, policies or booking. You can also call (555) 010-0199.';//change phone number before submission
+  else reply = 'I can help with services, prices, hours, location, policies or booking. You can also call (555) 010-0199.';
   res.json({ reply, action });
 }));
 
 await mongoose.connect(process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/salon');
 await Appointment.syncIndexes();
-if (!(await Service.countDocuments())) await Service.insertMany(SEED);
+for (const s of SEED) await Service.updateOne({ slug: s.slug }, { $setOnInsert: s }, { upsert: true });
 app.listen(process.env.PORT || 5000, () => console.log('API on :' + (process.env.PORT || 5000)));
