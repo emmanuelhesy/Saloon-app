@@ -50,7 +50,7 @@ export default function App() {
         <section className="mx-auto grid max-w-5xl items-center gap-8 px-5 pb-16 pt-14 md:grid-cols-2 md:gap-10 lg:pt-20">
           <div>
           <h1 className="font-display text-5xl font-bold leading-[1.05] text-plum lg:text-7xl">Braids that crown you.</h1>
-          <p className="mt-6 max-w-xl text-lg text-ink/75">Precision braiding, protective styles and personal care, miracle locks highly professional, New york, Sydney, Melbourne experience . Pick a time online or ask our assistant anything.</p>
+          <p className="mt-6 max-w-xl text-lg text-ink/75">Precision braiding, protective styles and personal care, miracle locks highly professional, New York, Sydney, experience to Cape Town . Choose service, a day ad a time. We'll confirm by text or email.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="#book" className="rounded-full bg-plum px-7 py-3 font-medium text-white hover:bg-rose">Book an appointment</a>
             <a href="#services" className="rounded-full border-2 border-plum px-7 py-3 font-medium text-plum hover:bg-plum hover:text-white">See services</a>
@@ -62,7 +62,7 @@ export default function App() {
 
         <section id="services" className="mx-auto max-w-5xl px-5 py-20">
           <h2 className="font-display text-4xl font-bold text-plum">Services</h2>
-          <p className="mt-2 text-ink/70">Final pricing depends on size, length and hair type. Ask us for a quote </p>
+          <p className="mt-2 text-ink/70">Final pricing depends on size, length and hair type. Free consultation </p>
           {error && <p role="alert" className="mt-4 text-rose">{error} Is the API running?</p>}
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((s) => (
